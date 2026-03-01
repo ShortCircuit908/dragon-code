@@ -39,6 +39,7 @@ class ParseResult {
 class Parser {
   tags = undefined;
   sorted_tags = undefined;
+  prefix = undefined;
 
   getTags() {
     if (this.sorted_tags === undefined && this.tags !== undefined) {
@@ -47,11 +48,21 @@ class Parser {
     return this.sorted_tags;
   }
 
-  constructor() {
+  constructor(prefix = undefined) {
+    this.prefix = prefix;
   }
 
-  parse(input, index) {
-
+  parse(input, index, category) {
+    let tokens = [];
+    if(this.prefix !== undefined && input.charAt(index) === this.prefix) {
+      index++;
+      let result = matchByKey(input.substring(index), this.getTags());
+      if (result !== null) { // Predefined length
+        tokens.push(...result);
+        index += result[0].length;
+      }
+    }
+    return new ParseResult(category, tokens, index);
   }
 }
 
@@ -407,9 +418,36 @@ class LengthParser extends Parser {
   }
 }
 
+class WidthParser extends Parser {
+  tags = {
+    "+++!": "I am Athelind! My belly is several galaxies wide!",
+    "+++": "Planets crack when I land",
+    "++": "My digestion has been known to cause earthquakes",
+    "+": "I move by rolling",
+    "": "I am average width",
+    "-": "I am slightly on the slim side",
+    "--": "I am serpentine",
+    "---": "I am a string with wings",
+    "---!": "I am one-dimensional",
+    "~": "My width varies"
+  };
+
+  constructor() {
+    super("W");
+  }
+
+  parse(input, index) {
+    return super.parse(input, index, "width");
+  }
+}
+
 class DC2Parser extends Parser {
   species_parser = new SpeciesParser();
-  attribute_parsers = [new GenderParser(), new LengthParser()];
+  attribute_parsers = [
+    new GenderParser(),
+    new LengthParser(),
+    new WidthParser()
+  ];
 
   parseNextAttribute(input, index) {
     for (const parser of this.attribute_parsers) {
@@ -506,4 +544,4 @@ class DC2Parser extends Parser {
   }
 }
 
-console.log(JSON.stringify(new DC2Parser().parse("DC2.~Dw/H^DwGmL"), null, 2));
+console.log(JSON.stringify(new DC2Parser().parse("DC2.~Dw/H^DwGmLW"), null, 2));
