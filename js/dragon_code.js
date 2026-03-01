@@ -340,9 +340,76 @@ class GenderParser extends Parser {
   }
 }
 
+class LengthParser extends Parser {
+  tags = { // "I am {x}
+    "+++!": "Celestial",
+    "+++": "Mistaken for mountain ranges",
+    "++": "Unable to see my own tail on a foggy day",
+    "+": "Godzilla-sized",
+    "": "Draco-sized",
+    "-": "Human-sized",
+    "--": "Dog-sized",
+    "---": "Pocket-sized",
+    "---!": "Microscopic",
+    "~": "Variable in length",
+    "^": "The size of one dragon"
+  };
+  limb_modifiers = {
+    "a": "{ARM}",
+    "l": "{LEG}",
+    "n": "{NECK+HEAD}",
+    "t": "{TAIL}",
+    "w": "{WINGSPAN}"
+  };
+
+  parse(input, index) {
+    let tokens = [];
+    if (input.charAt(index) === "L") {
+      index++;
+      // Try parsing the following chars as numbers for custom lengths
+      let length_string = "";
+      let curchar = null;
+      while (/\d/.test(curchar = input.charAt(index))) {
+        length_string += curchar;
+        index++;
+      }
+      if (length_string.length > 0) { // Leading characters are numbers, this must be a custom length
+        let unit = input.charAt(index);
+        if (!/[ifycmk]/.test(unit)) {
+          throw new MalformedCodeError(input, index, `Invalid length unit at index ${index}`);
+        }
+        tokens.push(["{TOTAL_LENGTH}", length_string, unit]);
+        index++;
+        while (/\d/.test(curchar = input.charAt(index))) { // If more digits follow, these must be limb modifiers
+          let length_string = "";
+          let curchar = null;
+          while (/\d/.test(curchar = input.charAt(index))) {
+            length_string += curchar;
+            index++;
+          }
+          let appendage = input.charAt(index);
+          if (this.limb_modifiers[appendage] === undefined) {
+            throw new MalformedCodeError(input, index, `Invalid appendage length modifier at index ${index}`);
+          }
+          tokens.push([this.limb_modifiers[appendage], length_string, unit]);
+          index++;
+        }
+      }
+      else { // Predefined length
+        let result = matchByKey(input.substring(index), this.getTags());
+        if (result !== null) { // Predefined length
+          tokens.push(...result);
+          index += result[0].length;
+        }
+      }
+    }
+    return new ParseResult("length", tokens, index);
+  }
+}
+
 class DC2Parser extends Parser {
   species_parser = new SpeciesParser();
-  attribute_parsers = [new GenderParser()];
+  attribute_parsers = [new GenderParser(), new LengthParser()];
 
   parseNextAttribute(input, index) {
     for (const parser of this.attribute_parsers) {
@@ -355,7 +422,7 @@ class DC2Parser extends Parser {
   }
 
   parse(input, index = 0) {
-    if(!input.startsWith("DC2.")) {
+    if (!input.startsWith("DC2.")) {
       throw new MalformedCodeError(input, index, "Dragon Code 2 string must begin with \"DC2.\"");
     }
     index += "DC2.".length;
@@ -439,4 +506,4 @@ class DC2Parser extends Parser {
   }
 }
 
-console.log(JSON.stringify(new DC2Parser().parse("DC2.~Dw/H^DwGm"), null, 2));
+console.log(JSON.stringify(new DC2Parser().parse("DC2.~Dw/H^DwGmL"), null, 2));
