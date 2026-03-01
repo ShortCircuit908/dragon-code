@@ -19,8 +19,8 @@ function matchByKey(input, mapping) {
 }
 
 class MalformedCodeError extends Error {
-  constructor(input, index) {
-    super("Malformed code at index " + index + ": " + input.substring(index));
+  constructor(input, index, message = `Malformed code at index ${index}`) {
+    super(message + ": " + input.substring(index));
   }
 }
 
@@ -251,7 +251,7 @@ class SpeciesParser extends Parser {
         throw new MalformedCodeError(input, index);
       }
       if (input.charAt(index) !== "]") {
-        throw new MalformedCodeError(input, index);
+        throw new MalformedCodeError(input, index, `Missing closing "]" at index ${index}`);
       }
       index++;
     }
@@ -317,7 +317,7 @@ class GenderParser extends Parser {
             }
           }
           if (input.charAt(index) !== ")") {
-            throw new MalformedCodeError(input, index);
+            throw new MalformedCodeError(input, index, `Missing closing ")" at index ${index}`);
           }
           index++;
         }
@@ -344,10 +344,6 @@ class DC2Parser extends Parser {
   species_parser = new SpeciesParser();
   attribute_parsers = [new GenderParser()];
 
-  constructor() {
-    super("DC2.");
-  }
-
   parseNextAttribute(input, index) {
     for (const parser of this.attribute_parsers) {
       const result = parser.parse(input, index);
@@ -359,6 +355,10 @@ class DC2Parser extends Parser {
   }
 
   parse(input, index = 0) {
+    if(!input.startsWith("DC2.")) {
+      throw new MalformedCodeError(input, index, "Dragon Code 2 string must begin with \"DC2.\"");
+    }
+    index += "DC2.".length;
     let tokens = {};
     if (input.charAt(index) === "~") { // Shape changer
       let shapes = [];
@@ -390,7 +390,7 @@ class DC2Parser extends Parser {
             }
             else { // No valid attributes left
               if (input.charAt(index) !== "}") {
-                throw new MalformedCodeError(input, index);
+                throw new MalformedCodeError(input, index, `Missing closing "}" at index ${index}`);
               }
               index++;
               break;
@@ -432,11 +432,11 @@ class DC2Parser extends Parser {
         if (index === input.length) {
           break;
         }
-        throw new Error("Malformed code at index " + index);
+        throw new MalformedCodeError(input, index);
       }
     }
     return new ParseResult("DC2", tokens, index);
   }
 }
 
-console.log(JSON.stringify(new DC2Parser().parse("~Dw/H^DwGm"), null, 2));
+console.log(JSON.stringify(new DC2Parser().parse("DC2.~Dw/H^DwGm"), null, 2));
