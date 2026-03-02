@@ -1,18 +1,15 @@
-function sortMapByKeyLength(map) {
-  const sorted = [];
-  for (const key in map) {
-    sorted.push([key, map[key]]);
-  }
+function sortTagsByLength(tags) {
+  const sorted = [...tags];
   sorted.sort(function (a, b) {
-    return b[0].length - a[0].length;
+    return b.length - a.length;
   });
   return sorted;
 }
 
-function matchByKey(input, mapping) {
-  for (const entry of mapping) {
-    if (input.startsWith(entry[0])) {
-      return entry;
+function matchTag(input, tags) {
+  for (const tag of tags) {
+    if (input.startsWith(tag)) {
+      return tag;
     }
   }
   return null;
@@ -43,7 +40,7 @@ class Parser {
 
   getTags() {
     if (this.sorted_tags === undefined && this.tags !== undefined) {
-      this.sorted_tags = Object.freeze(sortMapByKeyLength(this.tags));
+      this.sorted_tags = Object.freeze(sortTagsByLength(this.tags));
     }
     return this.sorted_tags;
   }
@@ -56,10 +53,10 @@ class Parser {
     let tokens = [];
     if(this.prefix !== undefined && input.charAt(index) === this.prefix) {
       index++;
-      let result = matchByKey(input.substring(index), this.getTags());
+      let result = matchTag(input.substring(index), this.getTags());
       if (result !== null) { // Predefined length
-        tokens.push(...result);
-        index += result[0].length;
+        tokens.push(result);
+        index += result.length;
       }
     }
     return new ParseResult(category, tokens, index);
@@ -67,172 +64,172 @@ class Parser {
 }
 
 class SpeciesParser extends Parser {
-  tags = {
-    "?": "Unknown Creature",
-    "D": "Dragon",
-    "Da": "Amphitere",
-    "Dc": "Draconid",
-    "Dd": "Dragonette",
-    "De": "Eastern Dragon",
-    "Df": "Faerie Dragon",
-    "Dh": "Hydra",
-    "Di": "Dimar",
-    "Dl": "Dracolich",
-    "Dp": "Pernese Dragon",
-    "Dr": "Turtle Dragon",
-    "Ds": "Serpent",
-    "Dss": "Sea Serpent",
-    "Dsf": "Fire Serpent",
-    "Dt": "Tarrasque",
-    "Du": "Pseudodragon",
-    "Dv": "Wyvern",
-    "Dw": "Western Dragon",
-    "Dy": "Wyrm",
+  tags = [
+    "?",
+    "D",
+    "Da",
+    "Dc",
+    "Dd",
+    "De",
+    "Df",
+    "Dh",
+    "Di",
+    "Dl",
+    "Dp",
+    "Dr",
+    "Ds",
+    "Dss",
+    "Dsf",
+    "Dt",
+    "Du",
+    "Dv",
+    "Dw",
+    "Dy",
 
-    "H": "Human",
-    "Ha": "Ape",
-    "Hd": "Dwarf",
-    "He": "Elf",
-    "Hew": "Wood Elf",
-    "Hf": "Faerie",
-    "Hi": "Giant",
-    "Hg": "Gnome",
-    "Hh": "Hobbit",
-    "Hk": "Kender",
-    "Hy": "Nymph",
-    "Ht": "Troll",
-    "Hw": "Wolfman",
+    "H",
+    "Ha",
+    "Hd",
+    "He",
+    "Hew",
+    "Hf",
+    "Hi",
+    "Hg",
+    "Hh",
+    "Hk",
+    "Hy",
+    "Ht",
+    "Hw",
 
-    "A": "Amphibian",
-    "Af": "Frog",
-    "An": "Newt",
-    "As": "Salamander",
-    "At": "Toad",
+    "A",
+    "Af",
+    "An",
+    "As",
+    "At",
 
-    "B": "Bird",
-    "Bc": "Crow",
-    "Be": "Eagle",
-    "Bh": "Hawk",
-    "Bp": "Phoenix",
-    "Br": "Raven",
+    "B",
+    "Bc",
+    "Be",
+    "Bh",
+    "Bp",
+    "Br",
 
-    "C": "Crustacean",
-    "Cc": "Crab",
-    "Cl": "Lobster",
-    "Cs": "Shrimp",
+    "C",
+    "Cc",
+    "Cl",
+    "Cs",
 
-    "S": "Dinosaur",
-    "Sa": "Allosaur",
-    "Sc": "Triceratops",
-    "Sp": "Apatosaur",
-    "Ss": "Stegosaur",
-    "St": "Tyrannosaur",
-    "Sv": "Velociraptor",
+    "S",
+    "Sa",
+    "Sc",
+    "Sp",
+    "Ss",
+    "St",
+    "Sv",
 
-    "E": "Extraterrestrial",
-    "Ed": "Dalek",
-    "Et": "Tribble",
+    "E",
+    "Ed",
+    "Et",
 
-    "F": "Fish",
-    "Fh": "Seahorse",
-    "Ff": "Freshwater Fish",
-    "Ffg": "Goldfish",
-    "Fft": "Trout",
-    "Fs": "Shark",
+    "F",
+    "Fh",
+    "Ff",
+    "Ffg",
+    "Fft",
+    "Fs",
 
-    "M": "Mammal",
-    "Ma": "Bat",
-    "Mb": "Bear",
-    "Mc": "Canine",
-    "Mcd": "Domestic Dog",
-    "Mcf": "Fox",
-    "Mcw": "Wolf",
-    "Mf": "Feline",
-    "Mfb": "Black Panther",
-    "Mfc": "Cheetah",
-    "Mfd": "Domestic Cat",
-    "Mfp": "Leopard",
-    "Mfps": "Snow Leopard",
-    "Mfl": "Lion",
-    "Mfx": "Lynx",
-    "Mfa": "Panther",
-    "Mfu": "Puma",
-    "Mft": "Tiger",
-    "Mh": "Horse",
-    "Mm": "Monkey",
-    "Mmg": "Gibbon",
-    "Mp": "Polecat",
-    "Mpf": "Ferret",
-    "Mpm": "Mink",
-    "Mr": "Rodent",
-    "Mrg": "Gerbil",
-    "Mrh": "Hamster",
-    "Mrm": "Mouse",
-    "Mrr": "Rat",
-    "Mrs": "Squirrel",
+    "M",
+    "Ma",
+    "Mb",
+    "Mc",
+    "Mcd",
+    "Mcf",
+    "Mcw",
+    "Mf",
+    "Mfb",
+    "Mfc",
+    "Mfd",
+    "Mfp",
+    "Mfps",
+    "Mfl",
+    "Mfx",
+    "Mfa",
+    "Mfu",
+    "Mft",
+    "Mh",
+    "Mm",
+    "Mmg",
+    "Mp",
+    "Mpf",
+    "Mpm",
+    "Mr",
+    "Mrg",
+    "Mrh",
+    "Mrm",
+    "Mrr",
+    "Mrs",
 
-    "O": "Mollusc",
-    "Oc": "Cuttlefish",
-    "Ol": "Limpet",
-    "Oo": "Octopus",
-    "Oy": "Oyster",
-    "Os": "Snail",
+    "O",
+    "Oc",
+    "Ol",
+    "Oo",
+    "Oy",
+    "Os",
 
-    "Y": "Mythical Creature",
-    "Yc": "Centaur",
-    "Yy": "Cyclops",
-    "Yg": "Golem",
-    "Yh": "Hellhound",
-    "Ym": "Minotaur",
-    "Yp": "Pegasus",
-    "Yt": "Satyr",
-    "Ys": "Sphinx",
+    "Y",
+    "Yc",
+    "Yy",
+    "Yg",
+    "Yh",
+    "Ym",
+    "Yp",
+    "Yt",
+    "Ys",
 
-    "P": "Plant",
-    "Pc": "Cactus",
-    "Pf": "Fungus",
-    "Pt": "Tree",
-    "Pta": "Ash Tree",
-    "Pte": "Elm Tree",
-    "Pto": "Oak Tree",
+    "P",
+    "Pc",
+    "Pf",
+    "Pt",
+    "Pta",
+    "Pte",
+    "Pto",
 
-    "R": "Reptile",
-    "Ra": "Alligator/Crocodile",
-    "Rc": "Chameleon",
-    "Rg": "Gecko",
-    "Rk": "Komodo Dragon",
-    "Rl": "Lizard",
-    "Rn": "Skink",
-    "Rnf": "Fire Skink",
-    "Rs": "Snake",
-    "Rt": "Turtle",
+    "R",
+    "Ra",
+    "Rc",
+    "Rg",
+    "Rk",
+    "Rl",
+    "Rn",
+    "Rnf",
+    "Rs",
+    "Rt",
 
-    "Q": "Spirit",
-    "Qa": "Angel",
-    "Qd": "Devil/Demon",
-    "Qg": "Ghost",
-    "Qi": "Imp",
-    "Qp": "Poltergeist",
-    "Qs": "Spectre",
-    "Qw": "Will-O-The-Wisp",
+    "Q",
+    "Qa",
+    "Qd",
+    "Qg",
+    "Qi",
+    "Qp",
+    "Qs",
+    "Qw",
 
-    "U": "Undead",
-    "Ug": "Ghoul",
-    "Uv": "Vampire",
-    "Uz": "Zombie"
-  };
+    "U",
+    "Ug",
+    "Uv",
+    "Uz"
+  ];
 
   parse(input, index) {
     let tokens = [];
-    let base_species = matchByKey(input.substring(index), this.getTags());
+    let base_species = matchTag(input.substring(index), this.getTags());
     if (base_species !== null) {
       tokens.push(base_species);
-      index += base_species[0].length;
+      index += base_species.length;
     }
     if (input.charAt(index) === "^") {
       let result = this.parse(input, ++index);
       if (result.end_index !== index) {
-        tokens.push(["{SHAPED}", "With the features of"]);
+        tokens.push("{SHAPED}");
         tokens.push(...result.tokens);
         index = result.end_index;
       }
@@ -243,7 +240,7 @@ class SpeciesParser extends Parser {
     else if (input.charAt(index) === "+") {
       let result = this.parse(input, ++index);
       if (result.end_index !== index) {
-        tokens.push(["{CROSSED}", "Crossed with"]);
+        tokens.push("{CROSSED}");
         tokens.push(...result.tokens);
         index = result.end_index;
       }
@@ -254,7 +251,7 @@ class SpeciesParser extends Parser {
     else if (input.charAt(index) === "[") {
       let result = this.parse(input, ++index);
       if (result.end_index !== index) {
-        tokens.push(["{TRAPPED}", "In the body of"]);
+        tokens.push("{TRAPPED}");
         tokens.push(...result.tokens);
         index = result.end_index;
       }
@@ -271,14 +268,14 @@ class SpeciesParser extends Parser {
 }
 
 class GenderParser extends Parser {
-  tags = {
-    "?": "Unknown Gender",
-    "f": "Female",
-    "h": "Hermaphrodite",
-    "m": "Male",
-    "n": "Neuter",
-    "p": "Pseudo-hermaphrodite"
-  };
+  tags = [
+    "?",
+    "f",
+    "h",
+    "m",
+    "n",
+    "p"
+  ];
 
   parseNextGender(input, index) {
     let tokens = [];
@@ -289,20 +286,20 @@ class GenderParser extends Parser {
       while ((curchar = input.charAt(index++)) !== "\"") {
         gender_string += curchar;
       }
-      tokens.push(["{CUSTOM}", gender_string]);
+      tokens.push("{CUSTOM}");
     }
     else if (input.charAt(index) === ">") {
       index++;
-      tokens.push(["{TRANSITION}", "Transitioning to"]);
+      tokens.push("{TRANSITION}");
     }
     else if (input.charAt(index) === "/") {
       index++;
-      tokens.push(["{MISMATCH}", "In the body of"]);
+      tokens.push("{MISMATCH}");
     }
     else {
-      let base_gender = matchByKey(input.substring(index), this.getTags());
+      let base_gender = matchTag(input.substring(index), this.getTags());
       if (base_gender !== null) {
-        index += base_gender[0].length;
+        index += base_gender.length;
         tokens.push(base_gender);
       }
     }
@@ -352,19 +349,19 @@ class GenderParser extends Parser {
 }
 
 class LengthParser extends Parser {
-  tags = { // "I am {x}
-    "+++!": "Celestial",
-    "+++": "Mistaken for mountain ranges",
-    "++": "Unable to see my own tail on a foggy day",
-    "+": "Godzilla-sized",
-    "": "Draco-sized",
-    "-": "Human-sized",
-    "--": "Dog-sized",
-    "---": "Pocket-sized",
-    "---!": "Microscopic",
-    "~": "Variable in length",
-    "^": "The size of one dragon"
-  };
+  tags = [
+    "+++!",
+    "+++",
+    "++",
+    "+",
+    "",
+    "-",
+    "--",
+    "---",
+    "---!",
+    "~",
+    "^"
+  ];
   limb_modifiers = {
     "a": "{ARM}",
     "l": "{LEG}",
@@ -407,10 +404,10 @@ class LengthParser extends Parser {
         }
       }
       else { // Predefined length
-        let result = matchByKey(input.substring(index), this.getTags());
+        let result = matchTag(input.substring(index), this.getTags());
         if (result !== null) { // Predefined length
-          tokens.push(...result);
-          index += result[0].length;
+          tokens.push(result);
+          index += result.length;
         }
       }
     }
@@ -419,18 +416,18 @@ class LengthParser extends Parser {
 }
 
 class WidthParser extends Parser {
-  tags = {
-    "+++!": "I am Athelind! My belly is several galaxies wide!",
-    "+++": "Planets crack when I land",
-    "++": "My digestion has been known to cause earthquakes",
-    "+": "I move by rolling",
-    "": "I am average width",
-    "-": "I am slightly on the slim side",
-    "--": "I am serpentine",
-    "---": "I am a string with wings",
-    "---!": "I am one-dimensional",
-    "~": "My width varies"
-  };
+  tags = [
+    "+++!",
+    "+++",
+    "++",
+    "+",
+    "",
+    "-",
+    "--",
+    "---",
+    "---!",
+    "~"
+  ];
 
   constructor() {
     super("W");
@@ -516,7 +513,7 @@ class DC2Parser extends Parser {
     else { // Not a shapechanger, very easy!
       let result = this.species_parser.parse(input, index);
       if (result.end_index !== index) { // Found a valid species
-        tokens["shapes"] = result.tokens;
+        tokens["shapes"] = {[result.category]: result.tokens};
         index = result.end_index;
       }
       else {
@@ -544,4 +541,244 @@ class DC2Parser extends Parser {
   }
 }
 
-console.log(JSON.stringify(new DC2Parser().parse("DC2.~Dw/H^DwGmLW"), null, 2));
+class Translator {
+  translation = {
+    "species": {
+      "phrases": {
+        "primary_identity": "I am {}.",
+        "shapechanger_identity": "I am a shapechanger with these forms: {}.",
+        "shapechanger_common": "All of my forms share these traits: {}."
+      },
+      "tags": {
+        "?": "an unknown creature",
+        "D": "a dragon",
+        "Da": "an amphitere",
+        "Dc": "a draconid",
+        "Dd": "a dragonette",
+        "De": "an Eastern dragon",
+        "Df": "a faerie dragon",
+        "Dh": "a hydra",
+        "Di": "a dimar",
+        "Dl": "a dracolich",
+        "Dp": "a pernese dragon",
+        "Dr": "a turtle dragon",
+        "Ds": "a serpent",
+        "Dss": "a sea serpent",
+        "Dsf": "a fire serpent",
+        "Dt": "a tarrasque",
+        "Du": "a pseudodragon",
+        "Dv": "a wyvern",
+        "Dw": "a Western dragon",
+        "Dy": "a wyrm",
+        "H": "a human",
+        "Ha": "an ape",
+        "Hd": "a dwarf",
+        "He": "an elf",
+        "Hew": "a wood elf",
+        "Hf": "a faerie",
+        "Hi": "a giant",
+        "Hg": "a gnome",
+        "Hh": "a hobbit",
+        "Hk": "a kender",
+        "Hy": "a nymph",
+        "Ht": "a troll",
+        "Hw": "a wolfman",
+        "A": "an amphibian",
+        "Af": "a frog",
+        "An": "a newt",
+        "As": "a salamander",
+        "At": "a toad",
+        "B": "a bird",
+        "Bc": "a crow",
+        "Be": "an eagle",
+        "Bh": "a hawk",
+        "Bp": "a phoenix",
+        "Br": "a raven",
+        "C": "a crustacean",
+        "Cc": "a crab",
+        "Cl": "a lobster",
+        "Cs": "a shrimp",
+        "S": "a dinosaur",
+        "Sa": "an allosaur",
+        "Sc": "a triceratops",
+        "Sp": "an apatosaur",
+        "Ss": "a stegosaur",
+        "St": "a tyrannosaur",
+        "Sv": "a velociraptor",
+        "E": "an extraterrestrial",
+        "Ed": "a Dalek",
+        "Et": "a tribble",
+        "F": "a fish",
+        "Fh": "a seahorse",
+        "Ff": "a freshwater fish",
+        "Ffg": "a goldfish",
+        "Fft": "a trout",
+        "Fs": "a shark",
+        "M": "a mammal",
+        "Ma": "a bat",
+        "Mb": "a bear",
+        "Mc": "a canine",
+        "Mcd": "a domestic dog",
+        "Mcf": "a fox",
+        "Mcw": "a wolf",
+        "Mf": "a feline",
+        "Mfb": "a black panther",
+        "Mfc": "a cheetah",
+        "Mfd": "a domestic cat",
+        "Mfp": "a leopard",
+        "Mfps": "a snow leopard",
+        "Mfl": "a lion",
+        "Mfx": "a lynx",
+        "Mfa": "a panther",
+        "Mfu": "a puma",
+        "Mft": "a tiger",
+        "Mh": "a horse",
+        "Mm": "a monkey",
+        "Mmg": "a gibbon",
+        "Mp": "a polecat",
+        "Mpf": "a ferret",
+        "Mpm": "a mink",
+        "Mr": "a rodent",
+        "Mrg": "a gerbil",
+        "Mrh": "a hamster",
+        "Mrm": "a mouse",
+        "Mrr": "a rat",
+        "Mrs": "a squirrel",
+        "O": "a mollusc",
+        "Oc": "a cuttlefish",
+        "Ol": "a limpet",
+        "Oo": "an octopus",
+        "Oy": "an oyster",
+        "Os": "a snail",
+        "Y": "a mythical creature",
+        "Yc": "a centaur",
+        "Yy": "a cyclops",
+        "Yg": "a golem",
+        "Yh": "a hellhound",
+        "Ym": "a minotaur",
+        "Yp": "a pegasus",
+        "Yt": "a satyr",
+        "Ys": "a sphinx",
+        "P": "a plant",
+        "Pc": "a cactus",
+        "Pf": "a fungus",
+        "Pt": "a tree",
+        "Pta": "esh tree",
+        "Pte": "an elm tree",
+        "Pto": "an oak tree",
+        "R": "a reptile",
+        "Ra": "an alligator or crocodile",
+        "Rc": "a chameleon",
+        "Rg": "a gecko",
+        "Rk": "a Komodo Dragon",
+        "Rl": "a lizard",
+        "Rn": "a skink",
+        "Rnf": "a fire skink",
+        "Rs": "a snake",
+        "Rt": "a turtle",
+        "Q": "a spirit",
+        "Qa": "an angel",
+        "Qd": "a devil or demon",
+        "Qg": "a ghost",
+        "Qi": "an imp",
+        "Qp": "a poltergeist",
+        "Qs": "a spectre",
+        "Qw": "a will-o-the-wisp",
+        "U": "an undead creature",
+        "Ug": "a ghoul",
+        "Uv": "a vampire",
+        "Uz": "a zombie"
+      }
+    },
+    "gender": {
+      "phrases": {
+        "single": "I am {}.",
+        "variable": "I vary between these genders: {}.",
+        "transition": "{1} transitioning to {2}",
+        "differing": "{1} in a {2} body"
+      },
+      "tags": {
+        "?": "unknown gender",
+        "f": "female",
+        "h": "a hermaphrodite",
+        "m": "a male",
+        "n": "neuter",
+        "p": "pseudo-hermaphrodite"
+      }
+    },
+    "length": {
+      "phrases": {
+        "preset": "I am {}.",
+        "number_format": "{1}{2}",
+        "limbs": {
+          "arms": "My arms are {}.",
+          "legs": "My legs are {}.",
+          "neck": "My neck & head are {}.",
+          "tail": "My tail is {}.",
+          "wings": "My wings are {} across."
+        }
+      },
+      "tags": {
+        "+++!": "celestial",
+        "+++": "often mistaken for a mountain range",
+        "++": "unable to see my own tail on a foggy day",
+        "+": "godzilla-sized",
+        "": "draco-sized; about as normal as dragons get",
+        "-": "human-sized",
+        "--": "dog-sized",
+        "---": "a pocket dragon",
+        "---!": "microscopic",
+        "~": "variable in length",
+        "^": "the size of one dragon"
+      },
+      "units": {
+        "i": [" inch", " inches"],
+        "f": [" foot", " feet"],
+        "y": [" yard", " yards"],
+        "c": ["cm", "cm"],
+        "m": ["m", "m"],
+        "k": ["km", "km"]
+      }
+    },
+    "width": {
+      "phrases": {
+        "preset": "{}"
+      },
+      "tags": {
+        "+++!": "I am Athelind! My belly is now several galaxies wide!",
+        "+++": "Planets have been known to crack in half with my arrival!",
+        "++": "My digestion of food has been known to cause earthquakes",
+        "+": "I move by rolling. Flying has always been an effort for me.",
+        "": "What can I say? I'm normal, except for a few feasts here or there.",
+        "-": "I'm slightly on the slim side.",
+        "--": "I'm serpentine.",
+        "---": "I'm a string with wings!",
+        "---!": "I'm one-dimensional! I disappear when viewed from head-on.",
+        "~": "My width varies."
+      }
+    }
+  };
+
+  translate(dragon_code){
+    if(typeof dragon_code !== "object" || dragon_code.category !== "DC2"){
+      throw new Error("Unable to translate input");
+    }
+    let builder = "";
+    { // Species
+      let shapes = dragon_code.tokens.shapes;
+      if(shapes.length === 1){
+
+      }
+      else{
+        let top_phrase = this.translation.species.phrases.shapechanger_identity;
+      }
+    }
+    return builder;
+  }
+
+  translateSpecies(shape);
+}
+
+let parsed = new DC2Parser().parse("DC2.~Dw/H^Dw{Gf}GmL10m2tW");
+console.log(JSON.stringify(parsed, null, 2));
+console.log(new Translator().translate(parsed));
