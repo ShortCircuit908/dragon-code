@@ -542,283 +542,10 @@ class DC2Parser extends Parser {
 }
 
 class Translator {
-  translation = {
-    species: {
-      phrases: {
-        primary_identity: "I am {}. ",
-        shapechanger_identity: "I am a shapechanger with these forms: {}",
-        shapechanger_common: "All of my forms share these traits: {}."
-      },
-      modifiers: {
-        shaped: "{} with the features of {}",
-        form_trapped: "{} trapped in the body of {}",
-        crossed: "{} crossed with {}"
-      },
-      tags: {
-        "?": "an unknown creature",
-        "D": "a dragon",
-        "Da": "an amphitere",
-        "Dc": "a draconid",
-        "Dd": "a dragonette",
-        "De": "an Eastern dragon",
-        "Df": "a faerie dragon",
-        "Dh": "a hydra",
-        "Di": "a dimar",
-        "Dl": "a dracolich",
-        "Dp": "a pernese dragon",
-        "Dr": "a turtle dragon",
-        "Ds": "a serpent",
-        "Dss": "a sea serpent",
-        "Dsf": "a fire serpent",
-        "Dt": "a tarrasque",
-        "Du": "a pseudodragon",
-        "Dv": "a wyvern",
-        "Dw": "a Western dragon",
-        "Dy": "a wyrm",
-        "H": "a human",
-        "Ha": "an ape",
-        "Hd": "a dwarf",
-        "He": "an elf",
-        "Hew": "a wood elf",
-        "Hf": "a faerie",
-        "Hi": "a giant",
-        "Hg": "a gnome",
-        "Hh": "a hobbit",
-        "Hk": "a kender",
-        "Hy": "a nymph",
-        "Ht": "a troll",
-        "Hw": "a wolfman",
-        "A": "an amphibian",
-        "Af": "a frog",
-        "An": "a newt",
-        "As": "a salamander",
-        "At": "a toad",
-        "B": "a bird",
-        "Bc": "a crow",
-        "Be": "an eagle",
-        "Bh": "a hawk",
-        "Bp": "a phoenix",
-        "Br": "a raven",
-        "C": "a crustacean",
-        "Cc": "a crab",
-        "Cl": "a lobster",
-        "Cs": "a shrimp",
-        "S": "a dinosaur",
-        "Sa": "an allosaur",
-        "Sc": "a triceratops",
-        "Sp": "an apatosaur",
-        "Ss": "a stegosaur",
-        "St": "a tyrannosaur",
-        "Sv": "a velociraptor",
-        "E": "an extraterrestrial",
-        "Ed": "a Dalek",
-        "Et": "a tribble",
-        "F": "a fish",
-        "Fh": "a seahorse",
-        "Ff": "a freshwater fish",
-        "Ffg": "a goldfish",
-        "Fft": "a trout",
-        "Fs": "a shark",
-        "M": "a mammal",
-        "Ma": "a bat",
-        "Mb": "a bear",
-        "Mc": "a canine",
-        "Mcd": "a domestic dog",
-        "Mcf": "a fox",
-        "Mcw": "a wolf",
-        "Mf": "a feline",
-        "Mfb": "a black panther",
-        "Mfc": "a cheetah",
-        "Mfd": "a domestic cat",
-        "Mfp": "a leopard",
-        "Mfps": "a snow leopard",
-        "Mfl": "a lion",
-        "Mfx": "a lynx",
-        "Mfa": "a panther",
-        "Mfu": "a puma",
-        "Mft": "a tiger",
-        "Mh": "a horse",
-        "Mm": "a monkey",
-        "Mmg": "a gibbon",
-        "Mp": "a polecat",
-        "Mpf": "a ferret",
-        "Mpm": "a mink",
-        "Mr": "a rodent",
-        "Mrg": "a gerbil",
-        "Mrh": "a hamster",
-        "Mrm": "a mouse",
-        "Mrr": "a rat",
-        "Mrs": "a squirrel",
-        "O": "a mollusc",
-        "Oc": "a cuttlefish",
-        "Ol": "a limpet",
-        "Oo": "an octopus",
-        "Oy": "an oyster",
-        "Os": "a snail",
-        "Y": "a mythical creature",
-        "Yc": "a centaur",
-        "Yy": "a cyclops",
-        "Yg": "a golem",
-        "Yh": "a hellhound",
-        "Ym": "a minotaur",
-        "Yp": "a pegasus",
-        "Yt": "a satyr",
-        "Ys": "a sphinx",
-        "P": "a plant",
-        "Pc": "a cactus",
-        "Pf": "a fungus",
-        "Pt": "a tree",
-        "Pta": "esh tree",
-        "Pte": "an elm tree",
-        "Pto": "an oak tree",
-        "R": "a reptile",
-        "Ra": "an alligator or crocodile",
-        "Rc": "a chameleon",
-        "Rg": "a gecko",
-        "Rk": "a Komodo Dragon",
-        "Rl": "a lizard",
-        "Rn": "a skink",
-        "Rnf": "a fire skink",
-        "Rs": "a snake",
-        "Rt": "a turtle",
-        "Q": "a spirit",
-        "Qa": "an angel",
-        "Qd": "a devil or demon",
-        "Qg": "a ghost",
-        "Qi": "an imp",
-        "Qp": "a poltergeist",
-        "Qs": "a spectre",
-        "Qw": "a will-o-the-wisp",
-        "U": "an undead creature",
-        "Ug": "a ghoul",
-        "Uv": "a vampire",
-        "Uz": "a zombie"
-      }
-    },
-    gender: {
-      phrases: {
-        single: "I am {}. ",
-        variable: "I vary between these genders: {}. ",
-        transition: "{1} transitioning to {2}",
-        differing: "{1} in a {2} body"
-      },
-      tags: {
-        "?": "unknown gender",
-        "f": "female",
-        "h": "a hermaphrodite",
-        "m": "a male",
-        "n": "neuter",
-        "p": "pseudo-hermaphrodite"
-      }
-    },
-    length: {
-      phrases: {
-        preset: "I am {}. ",
-        unit_format: "{1}{2}",
-        limbs: {
-          arms: "My arms are {}. ",
-          legs: "My legs are {}. ",
-          neck: "My neck & head are {}. ",
-          tail: "My tail is {}. ",
-          wings: "My wings are {} across. "
-        }
-      },
-      tags: {
-        "+++!": "celestial",
-        "+++": "often mistaken for a mountain range",
-        "++": "unable to see my own tail on a foggy day",
-        "+": "godzilla-sized",
-        "": "draco-sized; about as normal as dragons get",
-        "-": "human-sized",
-        "--": "dog-sized",
-        "---": "a pocket dragon",
-        "---!": "microscopic",
-        "~": "variable in length",
-        "^": "the size of one dragon"
-      },
-      units: {
-        "i": [" inch", " inches"],
-        "f": [" foot", " feet"],
-        "y": [" yard", " yards"],
-        "c": ["cm", "cm"],
-        "m": ["m", "m"],
-        "k": ["km", "km"]
-      }
-    },
-    width: {
-      phrases: {
-        preset: "{} "
-      },
-      tags: {
-        "+++!": "I am Athelind! My belly is now several galaxies wide!",
-        "+++": "Planets have been known to crack in half with my arrival!",
-        "++": "My digestion of food has been known to cause earthquakes",
-        "+": "I move by rolling. Flying has always been an effort for me.",
-        "": "What can I say? I'm normal, except for a few feasts here or there.",
-        "-": "I'm slightly on the slim side.",
-        "--": "I'm serpentine.",
-        "---": "I'm a string with wings!",
-        "---!": "I'm one-dimensional! I disappear when viewed from head-on.",
-        "~": "My width varies."
-      }
-    }
-  };
+  category = undefined;
+  translation = undefined;
 
-  translate(dragon_code) {
-    if (typeof dragon_code !== "object" || dragon_code.category !== "DC2") {
-      throw new Error("Unable to translate input");
-    }
-    let builder = "";
-    builder += this.translateShape(dragon_code.tokens.shapes);
-    return builder;
-  }
-
-  translateAttributes(attributes) {
-  }
-
-  translateSpecies(species_tokens) {
-    if (species_tokens.length === 1) {
-      return this.translation.species.tags[species_tokens[0]];
-    }
-    let builder = "";
-    let token_index = 0;
-    while (token_index < species_tokens.length) {
-      let token = species_tokens[token_index++];
-      let format = null;
-      switch (token) {
-        case "{SHAPED}":
-          format = this.translation.species.modifiers.shaped;
-          break;
-        case "{TRAPPED}":
-          format = this.translation.species.modifiers.form_trapped;
-          break;
-        case "{CROSSED}":
-          format = this.translation.species.modifiers.crossed;
-          break;
-        default:
-          builder += this.translateSpecies([token]);
-          continue;
-      }
-      token = species_tokens[token_index++];
-      builder = this.formatString(format, builder, this.translateSpecies([token]));
-      token_index++;
-    }
-    return builder;
-  }
-
-  translateShape(shapes) {
-    if (Array.isArray(shapes)) {
-      let top_phrase = this.translation.species.phrases.shapechanger_identity;
-      let builder = "";
-      for (const shape of shapes) {
-        builder += this.translateShape(shape);
-      }
-      return this.formatString(top_phrase, builder);
-    }
-    else {
-      let top_phrase = this.translation.species.phrases.primary_identity;
-      return this.formatString(top_phrase, this.translateSpecies(shapes.species));
-    }
+  translate(tokens) {
   }
 
   formatString(format, ...data) {
@@ -831,8 +558,11 @@ class Translator {
         let explicit_index = parseInt(result[1]);
         if (isNaN(explicit_index)) {
           explicit_index = arg_index++;
+          if (explicit_index >= data.length) {
+            break;
+          }
         }
-        if (explicit_index >= data.length) {
+        else if (explicit_index >= data.length) {
           throw new Error("Argument index out of range: " + explicit_index);
         }
         formatted = formatted.replace(result[0], data[explicit_index]);
@@ -845,6 +575,352 @@ class Translator {
   }
 }
 
+class SimpleTranslator extends Translator {
+  translate(tokens) {
+    if (tokens.length > 0) {
+      return this.formatString(this.translation.phrases.preset, tokens[0]);
+    }
+  }
+}
+
+class SpeciesTranslator extends Translator {
+  category = "species";
+  translation = {
+    modifiers: {
+      shaped: "{} with the features of {}",
+      form_trapped: "{} trapped in the body of {}",
+      crossed: "{} crossed with {}"
+    },
+    tags: {
+      "?": "an unknown creature",
+      "D": "a dragon",
+      "Da": "an amphitere",
+      "Dc": "a draconid",
+      "Dd": "a dragonette",
+      "De": "an Eastern dragon",
+      "Df": "a faerie dragon",
+      "Dh": "a hydra",
+      "Di": "a dimar",
+      "Dl": "a dracolich",
+      "Dp": "a pernese dragon",
+      "Dr": "a turtle dragon",
+      "Ds": "a serpent",
+      "Dss": "a sea serpent",
+      "Dsf": "a fire serpent",
+      "Dt": "a tarrasque",
+      "Du": "a pseudodragon",
+      "Dv": "a wyvern",
+      "Dw": "a Western dragon",
+      "Dy": "a wyrm",
+      "H": "a human",
+      "Ha": "an ape",
+      "Hd": "a dwarf",
+      "He": "an elf",
+      "Hew": "a wood elf",
+      "Hf": "a faerie",
+      "Hi": "a giant",
+      "Hg": "a gnome",
+      "Hh": "a hobbit",
+      "Hk": "a kender",
+      "Hy": "a nymph",
+      "Ht": "a troll",
+      "Hw": "a wolfman",
+      "A": "an amphibian",
+      "Af": "a frog",
+      "An": "a newt",
+      "As": "a salamander",
+      "At": "a toad",
+      "B": "a bird",
+      "Bc": "a crow",
+      "Be": "an eagle",
+      "Bh": "a hawk",
+      "Bp": "a phoenix",
+      "Br": "a raven",
+      "C": "a crustacean",
+      "Cc": "a crab",
+      "Cl": "a lobster",
+      "Cs": "a shrimp",
+      "S": "a dinosaur",
+      "Sa": "an allosaur",
+      "Sc": "a triceratops",
+      "Sp": "an apatosaur",
+      "Ss": "a stegosaur",
+      "St": "a tyrannosaur",
+      "Sv": "a velociraptor",
+      "E": "an extraterrestrial",
+      "Ed": "a Dalek",
+      "Et": "a tribble",
+      "F": "a fish",
+      "Fh": "a seahorse",
+      "Ff": "a freshwater fish",
+      "Ffg": "a goldfish",
+      "Fft": "a trout",
+      "Fs": "a shark",
+      "M": "a mammal",
+      "Ma": "a bat",
+      "Mb": "a bear",
+      "Mc": "a canine",
+      "Mcd": "a domestic dog",
+      "Mcf": "a fox",
+      "Mcw": "a wolf",
+      "Mf": "a feline",
+      "Mfb": "a black panther",
+      "Mfc": "a cheetah",
+      "Mfd": "a domestic cat",
+      "Mfp": "a leopard",
+      "Mfps": "a snow leopard",
+      "Mfl": "a lion",
+      "Mfx": "a lynx",
+      "Mfa": "a panther",
+      "Mfu": "a puma",
+      "Mft": "a tiger",
+      "Mh": "a horse",
+      "Mm": "a monkey",
+      "Mmg": "a gibbon",
+      "Mp": "a polecat",
+      "Mpf": "a ferret",
+      "Mpm": "a mink",
+      "Mr": "a rodent",
+      "Mrg": "a gerbil",
+      "Mrh": "a hamster",
+      "Mrm": "a mouse",
+      "Mrr": "a rat",
+      "Mrs": "a squirrel",
+      "O": "a mollusc",
+      "Oc": "a cuttlefish",
+      "Ol": "a limpet",
+      "Oo": "an octopus",
+      "Oy": "an oyster",
+      "Os": "a snail",
+      "Y": "a mythical creature",
+      "Yc": "a centaur",
+      "Yy": "a cyclops",
+      "Yg": "a golem",
+      "Yh": "a hellhound",
+      "Ym": "a minotaur",
+      "Yp": "a pegasus",
+      "Yt": "a satyr",
+      "Ys": "a sphinx",
+      "P": "a plant",
+      "Pc": "a cactus",
+      "Pf": "a fungus",
+      "Pt": "a tree",
+      "Pta": "esh tree",
+      "Pte": "an elm tree",
+      "Pto": "an oak tree",
+      "R": "a reptile",
+      "Ra": "an alligator or crocodile",
+      "Rc": "a chameleon",
+      "Rg": "a gecko",
+      "Rk": "a Komodo Dragon",
+      "Rl": "a lizard",
+      "Rn": "a skink",
+      "Rnf": "a fire skink",
+      "Rs": "a snake",
+      "Rt": "a turtle",
+      "Q": "a spirit",
+      "Qa": "an angel",
+      "Qd": "a devil or demon",
+      "Qg": "a ghost",
+      "Qi": "an imp",
+      "Qp": "a poltergeist",
+      "Qs": "a spectre",
+      "Qw": "a will-o-the-wisp",
+      "U": "an undead creature",
+      "Ug": "a ghoul",
+      "Uv": "a vampire",
+      "Uz": "a zombie"
+    }
+  };
+
+  translate(tokens) {
+    if (tokens.length === 1) {
+      return this.translation.tags[tokens[0]];
+    }
+    let builder = "";
+    let token_index = 0;
+    while (token_index < tokens.length) {
+      let token = tokens[token_index++];
+      let format = null;
+      switch (token) {
+        case "{SHAPED}":
+          format = this.translation.modifiers.shaped;
+          break;
+        case "{TRAPPED}":
+          format = this.translation.modifiers.form_trapped;
+          break;
+        case "{CROSSED}":
+          format = this.translation.modifiers.crossed;
+          break;
+        default:
+          builder += this.translate([token]);
+          continue;
+      }
+      token = tokens[token_index++];
+      builder = this.formatString(format, builder, this.translate([token]));
+      token_index++;
+    }
+    return builder;
+  }
+}
+
+class ShapeTranslator extends Translator {
+  species_translator = undefined;
+  attribute_translators = undefined;
+  category = "shape";
+  translation = {
+    phrases: {
+      primary_identity: "I am {}. {}\n",
+      shapechanger_identity: "I am a shapechanger with these forms:\n{}\n",
+      shapechanger_common: "All of my forms share these traits: {}."
+    }
+  };
+
+  constructor(species_translator, attribute_translators) {
+    super();
+    this.species_translator = species_translator;
+    this.attribute_translators = attribute_translators;
+  }
+
+  translate(tokens) {
+    if (Array.isArray(tokens)) {
+      let top_phrase = this.translation.phrases.shapechanger_identity;
+      let builder = "";
+      for (const shape of tokens) {
+        builder += this.translate(shape);
+      }
+      return this.formatString(top_phrase, builder);
+    }
+    else {
+      let top_phrase = this.translation.phrases.primary_identity;
+      return this.formatString(top_phrase, this.species_translator.translate(tokens.species));
+    }
+  }
+}
+
+class GenderTranslator extends Translator {
+  category = "gender";
+  translation = {
+    phrases: {
+      single: "I am {}. ",
+      variable: "I vary between these genders: {}. ",
+      transition: "{1} transitioning to {2}",
+      differing: "{1} in a {2} body"
+    },
+    tags: {
+      "?": "unknown gender",
+      "f": "female",
+      "h": "a hermaphrodite",
+      "m": "a male",
+      "n": "neuter",
+      "p": "pseudo-hermaphrodite"
+    }
+  };
+}
+
+class LengthTranslator extends Translator {
+  category = "length";
+  translation = {
+    phrases: {
+      preset: "I am {}. ",
+      unit_format: "{1}{2}",
+      limbs: {
+        arms: "My arms are {}. ",
+        legs: "My legs are {}. ",
+        neck: "My neck & head are {}. ",
+        tail: "My tail is {}. ",
+        wings: "My wings are {} across. "
+      }
+    },
+    tags: {
+      "+++!": "celestial",
+      "+++": "often mistaken for a mountain range",
+      "++": "unable to see my own tail on a foggy day",
+      "+": "godzilla-sized",
+      "": "draco-sized; about as normal as dragons get",
+      "-": "human-sized",
+      "--": "dog-sized",
+      "---": "a pocket dragon",
+      "---!": "microscopic",
+      "~": "variable in length",
+      "^": "the size of one dragon"
+    },
+    units: {
+      "i": [" inch", " inches"],
+      "f": [" foot", " feet"],
+      "y": [" yard", " yards"],
+      "c": ["cm", "cm"],
+      "m": ["m", "m"],
+      "k": ["km", "km"]
+    }
+  };
+}
+
+class WidthTranslator extends SimpleTranslator {
+  category = "width";
+  translation = {
+    phrases: {
+      preset: "{} "
+    },
+    tags: {
+      "+++!": "I am Athelind! My belly is now several galaxies wide!",
+      "+++": "Planets have been known to crack in half with my arrival!",
+      "++": "My digestion of food has been known to cause earthquakes",
+      "+": "I move by rolling. Flying has always been an effort for me.",
+      "": "What can I say? I'm normal, except for a few feasts here or there.",
+      "-": "I'm slightly on the slim side.",
+      "--": "I'm serpentine.",
+      "---": "I'm a string with wings!",
+      "---!": "I'm one-dimensional! I disappear when viewed from head-on.",
+      "~": "My width varies."
+    }
+  };
+}
+
+class DC2Translator {
+  species_translator = new SpeciesTranslator();
+  attribute_translators = [
+    new GenderTranslator(),
+    new LengthTranslator(),
+    new WidthTranslator()
+  ];
+  shape_translator = new ShapeTranslator(this.species_translator, this.attribute_translators);
+
+  constructor(translations = null) {
+    if (translations !== undefined && translations !== null) {
+      this.importTranslations(translations);
+    }
+  }
+
+  translate(dragon_code) {
+    if (typeof dragon_code !== "object" || dragon_code.category !== "DC2") {
+      throw new Error("Unable to translate input");
+    }
+    let builder = "";
+    builder += this.shape_translator.translate(dragon_code.tokens.shapes);
+    return builder;
+  }
+
+  exportTranslations() {
+    let translations = {};
+    let all_translators = [this.shape_translator, this.species_translator, ...this.attribute_translators];
+    for (const translator of all_translators) {
+      translations[translator.category] = translator.translation;
+    }
+    return translations;
+  }
+
+  importTranslations(translations) {
+    let all_translators = [this.shape_translator, this.species_translator, ...this.attribute_translators];
+    for (const translator of all_translators) {
+      const value = translations[translator.category];
+      if (value !== undefined) {
+        translator.translation = {...translator.translation, ...value};
+      }
+    }
+  }
+}
+
 let parsed = new DC2Parser().parse("DC2.~Dw/H^Dw{Gf}GmL10m2tW");
 console.log(JSON.stringify(parsed, null, 2));
-console.log(new Translator().translate(parsed));
+console.log(new DC2Translator().translate(parsed));
