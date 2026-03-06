@@ -51,7 +51,7 @@ class Parser {
 
   parse(input, index, category) {
     let tokens = [];
-    if(this.prefix !== undefined && input.charAt(index) === this.prefix) {
+    if (this.prefix !== undefined && input.charAt(index) === this.prefix) {
       index++;
       let result = matchTag(input.substring(index), this.getTags());
       if (result !== null) { // Predefined length
@@ -543,13 +543,18 @@ class DC2Parser extends Parser {
 
 class Translator {
   translation = {
-    "species": {
-      "phrases": {
-        "primary_identity": "I am {}.",
-        "shapechanger_identity": "I am a shapechanger with these forms: {}.",
-        "shapechanger_common": "All of my forms share these traits: {}."
+    species: {
+      phrases: {
+        primary_identity: "I am {}. ",
+        shapechanger_identity: "I am a shapechanger with these forms: {}",
+        shapechanger_common: "All of my forms share these traits: {}."
       },
-      "tags": {
+      modifiers: {
+        shaped: "{} with the features of {}",
+        form_trapped: "{} trapped in the body of {}",
+        crossed: "{} crossed with {}"
+      },
+      tags: {
         "?": "an unknown creature",
         "D": "a dragon",
         "Da": "an amphitere",
@@ -690,14 +695,14 @@ class Translator {
         "Uz": "a zombie"
       }
     },
-    "gender": {
-      "phrases": {
-        "single": "I am {}.",
-        "variable": "I vary between these genders: {}.",
-        "transition": "{1} transitioning to {2}",
-        "differing": "{1} in a {2} body"
+    gender: {
+      phrases: {
+        single: "I am {}. ",
+        variable: "I vary between these genders: {}. ",
+        transition: "{1} transitioning to {2}",
+        differing: "{1} in a {2} body"
       },
-      "tags": {
+      tags: {
         "?": "unknown gender",
         "f": "female",
         "h": "a hermaphrodite",
@@ -706,19 +711,19 @@ class Translator {
         "p": "pseudo-hermaphrodite"
       }
     },
-    "length": {
-      "phrases": {
-        "preset": "I am {}.",
-        "number_format": "{1}{2}",
-        "limbs": {
-          "arms": "My arms are {}.",
-          "legs": "My legs are {}.",
-          "neck": "My neck & head are {}.",
-          "tail": "My tail is {}.",
-          "wings": "My wings are {} across."
+    length: {
+      phrases: {
+        preset: "I am {}. ",
+        unit_format: "{1}{2}",
+        limbs: {
+          arms: "My arms are {}. ",
+          legs: "My legs are {}. ",
+          neck: "My neck & head are {}. ",
+          tail: "My tail is {}. ",
+          wings: "My wings are {} across. "
         }
       },
-      "tags": {
+      tags: {
         "+++!": "celestial",
         "+++": "often mistaken for a mountain range",
         "++": "unable to see my own tail on a foggy day",
@@ -731,7 +736,7 @@ class Translator {
         "~": "variable in length",
         "^": "the size of one dragon"
       },
-      "units": {
+      units: {
         "i": [" inch", " inches"],
         "f": [" foot", " feet"],
         "y": [" yard", " yards"],
@@ -740,11 +745,11 @@ class Translator {
         "k": ["km", "km"]
       }
     },
-    "width": {
-      "phrases": {
-        "preset": "{}"
+    width: {
+      phrases: {
+        preset: "{} "
       },
-      "tags": {
+      tags: {
         "+++!": "I am Athelind! My belly is now several galaxies wide!",
         "+++": "Planets have been known to crack in half with my arrival!",
         "++": "My digestion of food has been known to cause earthquakes",
@@ -759,24 +764,85 @@ class Translator {
     }
   };
 
-  translate(dragon_code){
-    if(typeof dragon_code !== "object" || dragon_code.category !== "DC2"){
+  translate(dragon_code) {
+    if (typeof dragon_code !== "object" || dragon_code.category !== "DC2") {
       throw new Error("Unable to translate input");
     }
     let builder = "";
-    { // Species
-      let shapes = dragon_code.tokens.shapes;
-      if(shapes.length === 1){
+    builder += this.translateShape(dragon_code.tokens.shapes);
+    return builder;
+  }
 
+  translateAttributes(attributes) {
+  }
+
+  translateSpecies(species_tokens) {
+    if (species_tokens.length === 1) {
+      return this.translation.species.tags[species_tokens[0]];
+    }
+    let builder = "";
+    let token_index = 0;
+    while (token_index < species_tokens.length) {
+      let token = species_tokens[token_index++];
+      let format = null;
+      switch (token) {
+        case "{SHAPED}":
+          format = this.translation.species.modifiers.shaped;
+          break;
+        case "{TRAPPED}":
+          format = this.translation.species.modifiers.form_trapped;
+          break;
+        case "{CROSSED}":
+          format = this.translation.species.modifiers.crossed;
+          break;
+        default:
+          builder += this.translateSpecies([token]);
+          continue;
       }
-      else{
-        let top_phrase = this.translation.species.phrases.shapechanger_identity;
-      }
+      token = species_tokens[token_index++];
+      builder = this.formatString(format, builder, this.translateSpecies([token]));
+      token_index++;
     }
     return builder;
   }
 
-  translateSpecies(shape);
+  translateShape(shapes) {
+    if (Array.isArray(shapes)) {
+      let top_phrase = this.translation.species.phrases.shapechanger_identity;
+      let builder = "";
+      for (const shape of shapes) {
+        builder += this.translateShape(shape);
+      }
+      return this.formatString(top_phrase, builder);
+    }
+    else {
+      let top_phrase = this.translation.species.phrases.primary_identity;
+      return this.formatString(top_phrase, this.translateSpecies(shapes.species));
+    }
+  }
+
+  formatString(format, ...data) {
+    const simple_pattern = /\{(\d*)}/;
+    let formatted = format;
+    let arg_index = 0;
+    while (true) {
+      let result = simple_pattern.exec(formatted);
+      if (result) {
+        let explicit_index = parseInt(result[1]);
+        if (isNaN(explicit_index)) {
+          explicit_index = arg_index++;
+        }
+        if (explicit_index >= data.length) {
+          throw new Error("Argument index out of range: " + explicit_index);
+        }
+        formatted = formatted.replace(result[0], data[explicit_index]);
+      }
+      else {
+        break;
+      }
+    }
+    return formatted;
+  }
 }
 
 let parsed = new DC2Parser().parse("DC2.~Dw/H^Dw{Gf}GmL10m2tW");
